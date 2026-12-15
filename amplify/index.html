@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identificador de Ingredientes · Análisis de Salud y Base OMS</title>
+  <meta
+    name="description"
+    content="Analiza la etiqueta trasera de productos de uso diario, personal y belleza contra la base de datos de la OMS para detectar sustancias peligrosas, tóxicas, disruptores endocrinos o carcinógenas."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#seccion-buscador">Saltar al buscador por imagen</a>
+
+  <!-- Barra de navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Identificador de Ingredientes Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4L26 8.5V15.5C26 21.8 21.7 26.9 16 28.5C10.3 26.9 6 21.8 6 15.5V8.5L16 4Z" fill="currentColor" opacity="0.2"/>
+            <path d="M16 4L26 8.5V15.5C26 21.8 21.7 26.9 16 28.5C10.3 26.9 6 21.8 6 15.5V8.5L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 16.2L14.8 19L20.5 13.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Identificador de Ingredientes</strong>
+          <small>Uso Diario · Cuidado Personal · Belleza</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Secciones principales">
+        <a href="#seccion-buscador">1. Buscador por imagen</a>
+        <a href="#seccion-ingredientes">2. Revisión OMS</a>
+        <a href="#seccion-codigo-dinamico">3. Código con imagen</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="mode-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Verificación OMS</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero enfocado en salud, productos de uso diario/personal/belleza y BD de la OMS -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-group">
+            <span class="pill-eco">Base de Datos de la OMS</span>
+            <span class="pill-care">Transparencia y Salud</span>
+          </div>
+          <h1>Protege tu salud revisando lo que usas todos los días.</h1>
+          <p class="hero-lead">
+            Diseñado para <strong>productos de uso diario, cuidado personal y belleza</strong> (cremas, champús, maquillaje, jabones, desodorantes y limpiadores). Sube la foto de la <strong>parte trasera</strong> donde están los ingredientes: los comparamos contra la <strong>base de datos de la OMS</strong> para detectar sustancias <strong>peligrosas, tóxicas, dañinas para la salud, disruptores endocrinos o carcinógenas</strong>.
+          </p>
+          <div class="hero-cta">
+            <a href="#seccion-buscador" class="btn btn-primary">Subir imagen trasera del producto</a>
+            <a href="#seccion-ingredientes" class="btn btn-secondary">Ver análisis de ingredientes</a>
+          </div>
+          <ul class="trust-pillars" aria-label="Pilares de protección al cliente">
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🛡️</span>
+              <div>
+                <strong>Protección de la Salud</strong>
+                <span>Detectamos alertas tóxicas, irritantes, endocrinas y carcinógenas.</span>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🏥</span>
+              <div>
+                <strong>Cruce con BD de la OMS</strong>
+                <span>Contrastamos cada compuesto frente a referencias sanitarias oficiales.</span>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🔍</span>
+              <div>
+                <strong>Transparencia al Cliente</strong>
+                <span>Información clara para productos de uso diario, personal y belleza.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-care-card" aria-label="Resumen de estado actual">
+          <div class="care-card-header">
+            <span class="care-badge">Monitor de Salud · OMS</span>
+            <span id="heroPipelineStatus" class="status-tag">Listo para analizar</span>
+          </div>
+          <div class="care-score-ring">
+            <div class="ring-visual" id="heroScoreCircle" style="--score: 88">
+              <span id="heroScoreNumber">--</span>
+              <small>Seguridad</small>
+            </div>
+            <div class="ring-details">
+              <h2 id="heroProductName">Sube la imagen trasera de tu producto</h2>
+              <p id="heroCareAdvice">
+                Evaluaremos cada ingrediente frente a la base de datos de la OMS para proteger tu salud con total transparencia.
+              </p>
+            </div>
+          </div>
+          <div class="pipeline-steps" aria-label="Etapas de análisis">
+            <div class="step-item" data-step="select">
+              <span class="step-num">1</span>
+              <span>Foto trasera</span>
+            </div>
+            <div class="step-item" data-step="prepare">
+              <span class="step-num">2</span>
+              <span>Carga</span>
+            </div>
+            <div class="step-item" data-step="store">
+              <span class="step-num">3</span>
+              <span>Cruce OMS</span>
+            </div>
+            <div class="step-item" data-step="extract">
+              <span class="step-num">4</span>
+              <span>Dictamen</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 1: Buscador por imagen (cara trasera del producto)
+         ========================================================= -->
+    <section id="seccion-buscador" class="section section-green-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sección 01 · Uso diario, personal y belleza</span>
+            <h2>Buscador por imagen (etiqueta trasera de ingredientes)</h2>
+            <p>
+              Para poder analizar el producto correctamente, sube la <strong>imagen trasera del envase</strong> donde aparece impresa la lista o tabla de ingredientes. Contrastaremos cada sustancia contra la <strong>base de datos de la OMS</strong> para verificar si contiene compuestos peligrosos, tóxicos, dañinos para la salud, disruptores endocrinos o carcinógenos.
+            </p>
+          </div>
+        </div>
+
+        <div class="search-upload-grid">
+          <!-- Zona de carga por imagen -->
+          <div class="card upload-card">
+            <div
+              id="dropZone"
+              class="drop-zone"
+              tabindex="0"
+              role="button"
+              aria-label="Sube la imagen trasera con los ingredientes arrastrándola aquí o presiona Enter para elegir un archivo"
+            >
+              <input
+                id="imageFileInput"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+              />
+              <div class="drop-zone-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="2.2"/>
+                  <circle cx="17" cy="20" r="3" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="M10 34L19 25L26 31L32 24L38 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Sube aquí la imagen trasera donde están los ingredientes</h3>
+              <p>Productos de uso diario, higiene personal o belleza. Formatos: JPG, PNG o WEBP (máx. 8 MB).</p>
+              <span class="privacy-note">🩺 Verificación automática contra la base de datos de la OMS</span>
+            </div>
+
+            <div class="upload-actions">
+              <button id="selectFileBtn" type="button" class="btn btn-secondary">Elegir foto trasera</button>
+              <button id="uploadAndAnalyzeBtn" type="button" class="btn btn-primary" disabled>
+                Analizar ingredientes contra BD de la OMS
+              </button>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="telemetry-box" aria-live="polite">
+              <div class="progress-row">
+                <span id="uploadStatusLabel">Esperando fotografía trasera del producto...</span>
+                <span id="uploadPercentLabel">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar">
+                <div class="progress-fill" id="uploadProgressFill"></div>
+              </div>
+              <div class="s3-meta-grid">
+                <div>
+                  <small>Estado</small>
+                  <code id="metaProcessState">En espera</code>
+                </div>
+                <div>
+                  <small>Formato</small>
+                  <code id="metaFormat">—</code>
+                </div>
+                <div>
+                  <small>Referencia</small>
+                  <code id="metaImageRef">—</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista previa de la imagen -->
+          <div class="card preview-card">
+            <div class="preview-header">
+              <h3>Vista previa (cara trasera)</h3>
+              <span id="fileMetaBadge" class="badge-muted">Sin imagen</span>
+            </div>
+
+            <div class="preview-stage" id="previewStage">
+              <img id="previewImage" alt="Vista previa de la etiqueta trasera subida" hidden />
+              <div id="previewPlaceholder" class="preview-placeholder">
+                <p>Aquí verás la <strong>imagen trasera</strong> de tu producto de uso diario, personal o belleza lista para cruzarla con la base de datos de la OMS.</p>
+              </div>
+            </div>
+
+            <dl class="image-specs">
+              <div>
+                <dt>Archivo</dt>
+                <dd id="specName">—</dd>
+              </div>
+              <div>
+                <dt>Tamaño</dt>
+                <dd id="specSize">—</dd>
+              </div>
+              <div>
+                <dt>Resolución</dt>
+                <dd id="specDimensions">—</dd>
+              </div>
+              <div>
+                <dt>Huella digital</dt>
+                <dd id="specHash">—</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: Tabla de ingredientes extraídos y cruce OMS
+         ========================================================= -->
+    <section id="seccion-ingredientes" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sección 02 · Seguridad sanitaria y transparencia</span>
+            <h2>Tabla de ingredientes evaluados contra la BD de la OMS</h2>
+            <p>
+              Resultados extraídos de la imagen trasera de tu producto, contrastados con la <strong>base de datos de la OMS</strong> para identificar ingredientes seguros, sustancias tóxicas, peligrosas, disruptores endocrinos o con potencial carcinógeno.
+            </p>
+          </div>
+          <div class="section-tools">
+            <button id="exportCsvBtn" type="button" class="btn btn-secondary btn-sm" disabled>
+              Exportar reporte (.CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas de resumen de salud -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Ingredientes detectados</span>
+            <strong class="kpi-value" id="kpiTotal">0</strong>
+            <small class="kpi-sub">Extraídos de la etiqueta trasera</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Índice de Seguridad</span>
+            <strong class="kpi-value kpi-eco" id="kpiEcoScore">—</strong>
+            <small class="kpi-sub">Evaluación de riesgo en salud</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Alertas BD OMS</span>
+            <strong class="kpi-value kpi-warn" id="kpiAlerts">0</strong>
+            <small class="kpi-sub">Sustancias tóxicas, endocrinas o de riesgo</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Precisión de lectura</span>
+            <strong class="kpi-value" id="kpiConfidence">—</strong>
+            <small class="kpi-sub">Claridad promedio detectada</small>
+          </article>
+        </div>
+
+        <!-- Filtros de la tabla -->
+        <div class="table-controls card">
+          <div class="table-search">
+            <label for="tableFilterInput" class="sr-only">Filtrar ingredientes en la tabla</label>
+            <input
+              id="tableFilterInput"
+              type="search"
+              placeholder="Filtrar por ingrediente, riesgo en salud o alerta OMS..."
+            />
+          </div>
+          <div class="filter-chips" role="group" aria-label="Filtrar por nivel de seguridad">
+            <button type="button" class="chip active" data-filter="all">Todos</button>
+            <button type="button" class="chip" data-filter="optimo">Seguro para la salud</button>
+            <button type="button" class="chip" data-filter="moderado">Precaución / Irritante</button>
+            <button type="button" class="chip" data-filter="alerta">Riesgo / Tóxico OMS</button>
+          </div>
+        </div>
+
+        <!-- Tabla de ingredientes -->
+        <div class="card table-wrapper">
+          <table class="ingredients-table" aria-describedby="tableCaption">
+            <caption id="tableCaption" class="sr-only">
+              Ingredientes extraídos de la imagen trasera del producto contrastados contra la base de datos de la OMS
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Ingrediente detectado</th>
+                <th scope="col">Cantidad / %</th>
+                <th scope="col">Clasificación OMS y Salud</th>
+                <th scope="col">Detalle de Riesgo y Transparencia</th>
+                <th scope="col">Precisión</th>
+              </tr>
+            </thead>
+            <tbody id="ingredientsTableBody">
+              <tr class="empty-row">
+                <td colspan="6">
+                  Sube la <strong>imagen trasera</strong> de un producto de uso diario, personal o belleza en la <strong>Sección 1</strong> para cruzar sus ingredientes con la base de datos de la OMS.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Dictamen de salud y transparencia al cliente -->
+        <div id="customerCareBanner" class="care-banner" hidden>
+          <span class="care-banner-icon" aria-hidden="true">🩺</span>
+          <div>
+            <strong>Dictamen de Salud y Transparencia al Cliente (BD OMS)</strong>
+            <p id="customerCareText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: Código dinámico con la imagen visible
+         ========================================================= -->
+    <section id="seccion-codigo-dinamico" class="section section-green-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sección 03 · Ficha de transparencia con imagen</span>
+            <h2>Código dinámico con la imagen y evaluación de salud</h2>
+            <p>
+              Genera en vivo una ficha visual con la <strong>imagen trasera del producto</strong>, su índice de seguridad sanitaria frente a la OMS y los ingredientes detectados para compartir con total transparencia hacia el cliente.
+            </p>
+          </div>
+          <div class="code-customization">
+            <label class="inline-field">
+              <span>Tonalidad verde:</span>
+              <select id="dynamicThemeSelect">
+                <option value="botanico">Verde Salud</option>
+                <option value="bosque">Verde Bosque Profundo</option>
+                <option value="menta">Verde Menta Fresca</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="dynamic-grid">
+          <!-- Panel izquierdo: Selector de formato y código generado -->
+          <div class="card code-studio">
+            <div class="code-tabs" role="tablist" aria-label="Formato de código dinámico">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="widget">
+                Tarjeta HTML con Imagen
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="jsonld">
+                Ficha JSON de Salud
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="svg">
+                Sello SVG + QR
+              </button>
+            </div>
+
+            <div class="code-toolbar">
+              <span id="codeFilenameLabel" class="code-filename">ficha-salud-imagen.html</span>
+              <div class="code-toolbar-actions">
+                <button id="copyCodeBtn" type="button" class="btn btn-secondary btn-sm">Copiar código</button>
+                <button id="downloadCodeBtn" type="button" class="btn btn-primary btn-sm">Descargar</button>
+              </div>
+            </div>
+
+            <pre class="code-output"><code id="dynamicCodeOutput"></code></pre>
+          </div>
+
+          <!-- Panel derecho: Vista previa viva con la imagen visible -->
+          <div class="card live-preview-card">
+            <div class="preview-header">
+              <h3>Vista previa con la imagen</h3>
+              <span class="badge-eco">Actualizado en vivo</span>
+            </div>
+            <p class="live-preview-desc">
+              Esta ficha combina la fotografía trasera del producto, sus datos técnicos y los resultados de seguridad sanitaria:
+            </p>
+            <div id="dynamicLiveMount" class="dynamic-live-mount">
+              <!-- Renderizado dinámico desde app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Identificador de Ingredientes · Salud y Transparencia</strong>
+        <p>Para productos de uso diario, cuidado personal y belleza con verificación frente a la base de datos de la OMS.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#seccion-buscador">Buscador por imagen</a>
+        <a href="#seccion-ingredientes">Revisión OMS</a>
+        <a href="#seccion-codigo-dinamico">Código con imagen</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
