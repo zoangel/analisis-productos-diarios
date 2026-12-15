@@ -14,7 +14,7 @@ Arquitectura \*serverless\* desplegada en \*\*AWS (`us-east-1`)\*\* diseñada pa
 
 
 
-![Arquitectura AWS](./diagrama.png)
+![Arquitectura AWS](./diagrama.jpg)
 
 
 \### 🧩 Componentes Desplegados
